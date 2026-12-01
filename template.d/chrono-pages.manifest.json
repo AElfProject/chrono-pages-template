@@ -1,18 +1,22 @@
 {
   "schema": "trureturing-books.template-manifest.v1",
   "template": "chrono-pages",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "files": {
     "docs/layer-chrono-pages/README.md": {
       "sha256": "89815466228da6d3921318495cc531317efdf35bc57e5a523a6a8c3cef2d423e",
       "mode": "100644"
     },
     "docs/layer-chrono-pages/themes.md": {
-      "sha256": "58e6770a007cfbbc7776503dee49d73c9d85a80b8beb6fa4b8bf41615f5e7289",
+      "sha256": "bec98985cb6ce22c70cc9f22a88456bf33ad3752df0b2efdc5f0330bfbad3059",
       "mode": "100644"
     },
     "pages/chrono/home.html": {
       "sha256": "465da73c38e2b2ba8dc51b6fbfffc5ab6a69e52e4046847777e9599003adee3b",
+      "mode": "100644"
+    },
+    "pages/chrono/jacket.css": {
+      "sha256": "c30888f2d5d39f25e410583017317172c2327f494a624e7a0b3d2efab7ff5303",
       "mode": "100644"
     },
     "pages/chrono/public/guide/index.html": {
@@ -20,11 +24,15 @@
       "mode": "100644"
     },
     "pages/chrono/reader_theme.py": {
-      "sha256": "222f52230e3f58a127d837dd1561328d2d4d559f3594751059e5db5c3d7c4635",
+      "sha256": "822f051ea0318dbd2453e3e9ca1da2e0e9fb3199681be2a654ef2e062d7c6afd",
+      "mode": "100644"
+    },
+    "pages/chrono/render_covers.mjs": {
+      "sha256": "8c5b9e8f73d4115c29039334ff0442c2cf76b7efc6aaf831f31e30c390ddd467",
       "mode": "100644"
     },
     "pages/chrono/styles/base.css": {
-      "sha256": "6807519965e42f241974ea05c27c0e33b2bc3f121dc3aeb5283be51fcd44b421",
+      "sha256": "1d0231e2cfe3399dc32e7bd811800a67d37294da9408f09874e6eeeca1f9fcbc",
       "mode": "100644"
     },
     "pages/chrono/styles/chronoai.css": {
@@ -67,8 +75,16 @@
       "sha256": "a59061e38c5e7e6a00aaa6b6645a220c7d9c530991167f058cc0f8575f5d5844",
       "mode": "100644"
     },
+    "pages/chrono/styles/library.css": {
+      "sha256": "f91882f1a0a84f31af510a0c0e72b19c852eeb098bd7e5337ca7fcefdf4270e8",
+      "mode": "100644"
+    },
     "pages/chrono/styles/nyx.css": {
       "sha256": "44560a01db603b93d861e5b8e2653592308a0eaec6c8f9d19621666060cb3f12",
+      "mode": "100644"
+    },
+    "pages/chrono/styles/reader.css": {
+      "sha256": "bcdec3bf29964c79839d855a32b893d9b2a65cdcdee2a53f0d71cf3a12a078c3",
       "mode": "100644"
     }
   }

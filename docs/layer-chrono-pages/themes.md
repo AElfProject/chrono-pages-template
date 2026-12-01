@@ -10,6 +10,10 @@
 
 自定义页面可使用 `--bg`、`--fg`、`--muted`、`--accent`、`--panel`、`--line`、`--text-accent`、`--on-accent` 和 `--font`。在深色背景和面板上用 `--text-accent` 写链接。实色按钮用 `--accent` 填充并用 `--on-accent` 写字。书目通过 `--tr-*` 别名采用主题，Lean 验证、无公理、开放问题和书面证明沿用 tbook 的证据色。
 
+在线书目、书籍介绍和章节沿用所选主题的标题字、品牌色和分隔线。书籍介绍页的主按钮进入当前界面语言的可用版本，其他版本和文件在“阅读与下载”中展开。
+
+站点构建后命令使用书库已有的 Playwright Chromium，将每种语言的书名、书籍代号与所选样式排成 640 × 1024 的网页封面。书目、介绍页和分享预览使用同一图片。已安装系统 Chromium 的本地环境可以用 `PW_CHROMIUM_PATH` 指定可执行文件。PDF 与 EPUB 使用各自的出版封面。
+
 主题名称、色值和字体栈取自 Chrono App Template 提交 `344183d29308ca5f6cfd1faf7525b1b0117bbd3b`。 [config.ts](https://github.com/ChronoAIProject/chrono-app-template/blob/344183d29308ca5f6cfd1faf7525b1b0117bbd3b/web/src/config.ts) · [styles.css](https://github.com/ChronoAIProject/chrono-app-template/blob/344183d29308ca5f6cfd1faf7525b1b0117bbd3b/web/src/styles.css) · [corporate.css](https://github.com/ChronoAIProject/chrono-app-template/blob/344183d29308ca5f6cfd1faf7525b1b0117bbd3b/web/src/corporate.css)
 
 `fonts/` 保存源项目锁定的四个 Fontsource Variable 5.3.0 包中的 Latin 正体可变字重 WOFF2 原件及 SIL Open Font License 1.1 文本。其他字符使用各主题的后备字体栈。 [源项目锁文件](https://github.com/ChronoAIProject/chrono-app-template/blob/344183d29308ca5f6cfd1faf7525b1b0117bbd3b/web/package-lock.json)
