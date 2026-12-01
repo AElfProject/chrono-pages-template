@@ -12,6 +12,8 @@ languages = ["zh", "en"]
 homepage = "pages/chrono/home.html"
 # 样式表使用发布路径。此文件由 static/ 复制到站点根目录。
 stylesheet = "site-theme.css"
+# 在线阅读页在站点组装后加载同一份样式。
+post_build = ["python3", "pages/chrono/reader_theme.py"]
 # 在首页、书籍主页和 HTML 章节中提供 Nyx 助手。读者用自己的 NyxID 连接后可打字或启用语音通话。
 nyx_assistant = true
 # 设为 true 后，书籍与演示文稿 PDF 随 Release 发布，Pages 只提供 Release 附件链接。

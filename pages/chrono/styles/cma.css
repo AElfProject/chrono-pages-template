@@ -10,8 +10,8 @@
 }
 
 :root {
-  --bg: #0b0b0c;
-  --fg: #fafafa;
+  --chrono-bg: #0b0b0c;
+  --chrono-fg: #fafafa;
   --muted: #a1a1aa;
   --accent: #c8f542;
   --panel: #141416;
