@@ -1,3 +1,6 @@
+@import url("./library.css");
+@import url("./reader.css");
+
 /* mdBook owns --bg and --fg in the reader. Both can read the project canvas
    through --tr-void and --tr-ink without creating a variable cycle. */
 :root {
@@ -24,10 +27,12 @@
   --tr-font-display: var(--font-heading);
   --tr-font-body: var(--font);
   --tr-font-body-latin: var(--font);
+  --tr-fx-glow-amber: none;
+  --tr-fx-glow-ok: none;
   --tr-fx-scanlines: none;
-  --tr-fx-aurora: radial-gradient(1200px 700px at 50% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%);
-  --tr-fx-glow-cyan: 0 0 18px color-mix(in srgb, var(--accent) 35%, transparent);
-  --tr-fx-glow-cyan-strong: 0 0 14px color-mix(in srgb, var(--accent) 45%, transparent);
+  --tr-fx-aurora: none;
+  --tr-fx-glow-cyan: none;
+  --tr-fx-glow-cyan-strong: none;
 }
 
 :where(html) {
@@ -82,30 +87,3 @@
   --nyx-action-surface: var(--accent);
   --nyx-accent-text: var(--on-accent);
 }
-
-/* The default online chapter uses the homepage's flat canvas and type hierarchy. */
-html.navy {
-  --sidebar-bg: var(--panel);
-  --tr-sigma: var(--tr-ink);
-  --tr-glow: none;
-  --tr-fx-glow-amber: none;
-  --tr-fx-aurora: none;
-  --tr-cut: none;
-}
-
-html.navy .content main :is(h1, h2, h3, h4, h5, h6) {
-  color: var(--tr-ink);
-  letter-spacing: -.02em;
-  text-wrap: balance;
-}
-
-html.navy .content main h1 {
-  font-size: clamp(2.6rem, 4vw, 3.8rem);
-  font-weight: 740;
-  line-height: 1.18;
-  background: linear-gradient(var(--accent), var(--accent)) left bottom / 4rem 2px no-repeat;
-}
-
-html.navy .content main a.header { color: inherit; }
-html.navy .content main h2::before, html.navy .tr-env::after { display: none; }
-html.navy .tr-env::before { box-shadow: none; }
