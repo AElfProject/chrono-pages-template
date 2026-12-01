@@ -1,6 +1,10 @@
-# trureturing-books-template
+# Chrono Pages Template
 
 提交 Issue、PR 和创建工作分支前，请阅读 [贡献与协作规范](CONTRIBUTING.md)。
+
+用这个模板在 GitHub Pages 发布项目官网、自定义页面和图书目录。可以通过 **Use this template** 创建仓库，也可以把 `chrono-pages` 层安装到已有的 tbook 书库。首页、主题及挂载目录均由各项目配置。参见[官网配置、安装与 SDK 文档示例](docs/layer-chrono-pages/README.md)。
+
+## 图书出版
 
 **出版显式区分 Lean 内核验证、书面证明与开放问题的专著。** 一个仓库容纳多本书、多种语言（默认中文与英文），一次编写，导出为在线 HTML、PDF（深色屏幕版 / 白底印刷版）与 Apple Books 兼容的 EPUB，配交互可视化、视频与演示文稿，经 GitHub Pages 与 Release 自动发布。
 
