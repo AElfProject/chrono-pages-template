@@ -48,7 +48,19 @@ styles = "pages/chrono/styles"
 sdk = "site/dist"
 ```
 
-在自定义首页用 `sdk/` 指向文档。SDK 的 HTML、脚本和样式应使用能在该挂载路径下解析的资源链接。
+在自定义首页用 `sdk/` 指向文档。SDK 的中英文页面、脚本和样式会一起发布。
+
+SDK 的 `site/dist/` 由构建生成。使用 SDK 自己的 Pages 作业发布时，在同一个 runner 上依次构建 SDK 和 tbook 官网。假设 SDK 在工作区根目录，已配置好上述挂载的 tbook 项目在 `website/`，这两份源码均已检出并已安装各自的构建依赖。
+
+```sh
+npm ci
+npm run build:site
+mkdir -p website/site
+cp -R site/dist website/site/
+(cd website && ./tbook build site)
+```
+
+将该作业现有 `actions/upload-pages-artifact` 的 `path` 设为 `website/_site`。在干净检出中，前两条命令生成双语站点，复制步骤让 tbook 能从自己仓库目录内读取挂载源。该作业发布的根页可以链接到 `sdk/` 和 `library/`。[SDK 发布作业](https://github.com/ChronoAIProject/nyx-assistant-sdk/blob/9bf38cdfb0bd6aba9b0f3df8cff7323215363a3f/.github/workflows/pages.yml#L39)
 
 ## 构建和发布
 

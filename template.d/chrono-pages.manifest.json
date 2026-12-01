@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "files": {
     "docs/layer-chrono-pages/README.md": {
-      "sha256": "813a0caae4189f2910f63d0314eb89273580d4c95bc0a12e33f3f6e7068e86f4",
+      "sha256": "5abb762165f95341613adb833ade75b21811de88d3f8f8f136686d1d920b5e14",
       "mode": "100644"
     },
     "docs/layer-chrono-pages/themes.md": {
@@ -16,7 +16,7 @@
       "mode": "100644"
     },
     "pages/chrono/public/guide/index.html": {
-      "sha256": "454a927c7decd179d89f3110cca9f890ec8b078e7f77b0e4bd1b2513ffa4cc5d",
+      "sha256": "d305910e81e97815a5668087d42be142a7c773b7aca7ddaee094bb144f6dac4b",
       "mode": "100644"
     },
     "pages/chrono/styles/base.css": {

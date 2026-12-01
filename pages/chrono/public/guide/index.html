@@ -210,7 +210,13 @@ styles = "pages/chrono/styles"</code></pre>
           <h2>Mount SDK docs</h2>
           <p>For a site such as Nyx Assistant SDK, run the SDK's <code>npm run build:site</code> before the tbook build. With the generated <code>site/dist/</code> at the repository root, add this entry to <code>[site.mounts]</code>.</p>
           <pre tabindex="0"><code>sdk = "site/dist"</code></pre>
-          <p>Link to <code>sdk/</code> from your homepage. Build the SDK site with relative asset URLs so its scripts and styles load under the Pages project path.</p>
+          <p>In the SDK’s Pages build job, check out the configured tbook project at <code>website/</code> and install its build dependencies. Run these commands from the SDK root in that job’s fresh workspace.</p>
+          <pre tabindex="0"><code>npm ci
+npm run build:site
+mkdir -p website/site
+cp -R site/dist website/site/
+(cd website &amp;&amp; ./tbook build site)</code></pre>
+          <p>Set the upload path of the existing Pages artifact step to <code>website/_site</code>. Link to <code>sdk/</code> from your homepage to open the SDK’s bilingual site.</p>
         </section>
         <section id="preview">
           <h2>Build and preview</h2>
