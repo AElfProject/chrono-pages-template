@@ -16,6 +16,7 @@
 [site]
 homepage = "pages/chrono/home.html"
 stylesheet = "site-theme.css"
+post_build = ["python3", "pages/chrono/reader_theme.py"]
 
 [site.mounts]
 project = "pages/chrono/public"
@@ -39,6 +40,8 @@ styles = "pages/chrono/styles"
 ```
 
 `static/` 中的文件复制到站点根目录，因此该 CSS 用 `styles/chronoai.css` 导入主题。首页用 `site-theme.css` 加载样式，`project/guide/` 用 `../../site-theme.css`。生成的书目和书籍入口通过 `[site].stylesheet` 加载同一文件。在自定义首页中用 `library/` 链接书目，用挂载名加 `/` 链接附加页面。这样链接在 `/<repo>/` 下也能打开。
+
+`chrono-pages` 1.1 起，上面的 `post_build` 命令会让在线书籍的默认阅读模式也加载所选样式。使用已有构建后命令的项目，可以在该命令中调用 `python3 pages/chrono/reader_theme.py`。运行 `./tbook build html site` 后，从书目进入中英文任一章节即可预览。读者可以在阅读器中选择纸面等其他配色，浏览器打印使用 tbook 的印刷样式。
 
 ## 挂载 SDK 文档
 

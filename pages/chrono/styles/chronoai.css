@@ -19,8 +19,8 @@
 }
 
 :root {
-  --bg: #000;
-  --fg: #fff;
+  --chrono-bg: #000;
+  --chrono-fg: #fff;
   --muted: #acaeb8;
   --accent: #1d51f6;
   --panel: #101113;
