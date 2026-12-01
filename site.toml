@@ -8,6 +8,10 @@ repo = ""
 base_url = ""
 # 站点界面语言；第一个为默认语言。每本书可以只启用其中一部分。
 languages = ["zh", "en"]
+# 路径以仓库根目录为基准。自定义首页发布后，生成的书目位于 library/。
+homepage = "pages/chrono/home.html"
+# 样式表使用发布路径。此文件由 static/ 复制到站点根目录。
+stylesheet = "site-theme.css"
 # 在首页、书籍主页和 HTML 章节中提供 Nyx 助手。读者用自己的 NyxID 连接后可打字或启用语音通话。
 nyx_assistant = true
 # 设为 true 后，书籍与演示文稿 PDF 随 Release 发布，Pages 只提供 Release 附件链接。
@@ -17,13 +21,17 @@ nyx_assistant = true
 # 开启后 Pages 实时绘制影片，完整 MP4 随书籍 Release 发布。
 # film_release_only = true
 
+[site.mounts]
+project = "pages/chrono/public"
+styles = "pages/chrono/styles"
+
 [site.title]
-zh = "trureturing 书库"
-en = "trureturing Books"
+zh = "Chrono Pages 图书目录"
+en = "Chrono Pages Library"
 
 [site.tagline]
-zh = "明确区分 Lean 验证、书面证明与开放问题的专著"
-en = "Monographs distinguishing Lean verification, written proofs and open questions"
+zh = "阅读区分 Lean 验证、书面证明与开放问题的示例专著"
+en = "Read sample monographs with Lean-verified results, written proofs and open questions"
 
 [trureturing]
 # 形式化代码所在仓库。Lean 验证结果必须引用这里已冻结的声明；书面证明另有 DOI 与形式化请求。

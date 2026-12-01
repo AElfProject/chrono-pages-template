@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Configure a project homepage, theme and mounted documentation with Chrono Pages.">
+  <title>Setup guide · Chrono Pages</title>
+  <link rel="stylesheet" href="../../site-theme.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --page-bg: var(--bg, #10141d);
+      --page-fg: var(--fg, #eef2f6);
+      --page-accent: var(--accent, #a9d7ff);
+      --page-link: var(--text-accent, var(--page-accent));
+      --page-muted: var(--muted, color-mix(in srgb, var(--page-fg) 75%, var(--page-bg)));
+      --page-line: var(--line, color-mix(in srgb, var(--page-fg) 19%, var(--page-bg)));
+      --page-panel: var(--panel, color-mix(in srgb, var(--page-bg) 94%, var(--page-fg)));
+      background: var(--page-bg);
+      color: var(--page-fg);
+      font-family: var(--font, system-ui, sans-serif);
+      line-height: 1.6;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: var(--page-link); text-underline-offset: .22em; }
+    a:hover { color: var(--page-fg); }
+    a:focus-visible { outline: 2px solid var(--page-link); outline-offset: 5px; }
+    code { font-family: var(--font-mono, ui-monospace, monospace); font-size: .9em; }
+
+    .skip-link {
+      position: absolute;
+      inset-block-start: .75rem;
+      inset-inline-start: .75rem;
+      z-index: 1;
+      padding: .6rem 1rem;
+      background: var(--page-bg);
+      color: var(--page-fg);
+      transform: translateY(-200%);
+    }
+
+    .skip-link:focus { transform: none; }
+    .wrap { width: min(100% - 3rem, 75rem); margin-inline: auto; }
+
+    .masthead { border-block-end: 1px solid var(--page-line); }
+
+    .masthead .wrap, .site-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      padding-block: 1.25rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+      color: var(--page-fg);
+      text-decoration: none;
+      font-weight: 750;
+      letter-spacing: -.015em;
+    }
+
+    .brand::before {
+      content: "";
+      width: .9rem;
+      height: .9rem;
+      border: 1px solid var(--page-accent);
+      background: linear-gradient(135deg, transparent 47%, var(--page-accent) 48% 55%, transparent 56%);
+    }
+
+    .masthead nav { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; }
+    .masthead nav a, .site-footer { font-size: .9rem; }
+    .masthead nav a:not([aria-current]), .site-footer { color: var(--page-muted); }
+
+    .intro {
+      padding-block: clamp(3rem, 7vw, 6rem) clamp(2rem, 4vw, 3.5rem);
+      border-block-end: 1px solid var(--page-line);
+    }
+
+    h1, h2, p { margin: 0; }
+
+    h1 {
+      font-size: clamp(2.7rem, 6vw, 5.5rem);
+      font-weight: 740;
+      line-height: 1;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+    }
+
+    .intro p {
+      max-width: 58ch;
+      margin-block-start: 1.25rem;
+      color: var(--page-muted);
+      font-size: 1.13rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(9rem, 1fr) minmax(0, 3.25fr);
+      align-items: start;
+      gap: clamp(2rem, 6vw, 6rem);
+      padding-block: 2rem 3.5rem;
+    }
+
+    .contents { position: sticky; top: 1.5rem; }
+    .contents h2 { font-size: .9rem; }
+    .contents ul { padding: 0; margin: .7rem 0 0; list-style: none; }
+    .contents a { display: block; padding-block: .22rem; color: var(--page-muted); }
+    .contents a:hover, .masthead nav a:hover { color: var(--page-link); }
+
+    .instructions { max-width: 46rem; }
+    .instructions section { scroll-margin-block-start: 1.25rem; }
+
+    .instructions section + section {
+      padding-block-start: 2rem;
+      margin-block-start: 2rem;
+      border-block-start: 1px solid var(--page-line);
+    }
+
+    .instructions h2 {
+      margin-block-end: .6rem;
+      font-size: clamp(1.45rem, 3vw, 2.15rem);
+      line-height: 1.15;
+      letter-spacing: -.025em;
+    }
+
+    .instructions p { max-width: 67ch; color: var(--page-muted); overflow-wrap: anywhere; }
+    .instructions p + p { margin-block-start: .9rem; }
+
+    pre {
+      overflow-x: auto;
+      padding: 1rem;
+      margin-block: .9rem;
+      border-inline-start: 2px solid var(--page-accent);
+      background: var(--page-panel);
+    }
+
+    pre:focus-visible { outline: 2px solid var(--page-link); outline-offset: 3px; }
+    .site-footer { border-block-start: 1px solid var(--page-line); }
+
+    @media (max-width: 42rem) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      .contents { position: static; padding-block-end: 1rem; border-block-end: 1px solid var(--page-line); }
+    }
+
+    @media (max-width: 24rem) {
+      .wrap { width: calc(100% - 2rem); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../">Chrono Pages</a>
+      <nav aria-label="Main navigation">
+        <a href="./" aria-current="page">Setup guide</a>
+        <a href="../../library/">Book catalogue</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <header class="intro">
+      <h1>Configure your site.</h1>
+      <p>Use <code>site.toml</code> to choose the HTML for your homepage and the folders to publish alongside your catalogue.</p>
+    </header>
+    <div class="layout">
+      <nav class="contents" aria-labelledby="contents-title">
+        <h2 id="contents-title">On this page</h2>
+        <ul>
+          <li><a href="#install">Install the layer</a></li>
+          <li><a href="#homepage">Replace the homepage</a></li>
+          <li><a href="#theme">Choose a theme</a></li>
+          <li><a href="#sdk">Mount SDK docs</a></li>
+          <li><a href="#preview">Build and preview</a></li>
+        </ul>
+      </nav>
+      <div class="instructions">
+        <section id="install">
+          <h2>Install the layer</h2>
+          <p>Repos created with <strong>Use this template</strong> already have the Chrono Pages layer and site configuration. Run this command to install the layer in an existing tbook repo that supports custom sites.</p>
+          <pre tabindex="0"><code>./tbook template install chrono-pages \
+  --source https://github.com/AElfProject/chrono-pages-template.git</code></pre>
+          <p>The layer installs the example pages and styles. Set up the following entries in your own <code>site.toml</code> and create <code>static/site-theme.css</code>.</p>
+        </section>
+        <section id="homepage">
+          <h2>Replace the homepage</h2>
+          <p>To start from the example, copy <code>pages/chrono/home.html</code> to <code>site/home.html</code>. Merge these settings into the existing tables in <code>site.toml</code>.</p>
+          <pre tabindex="0"><code>[site]
+homepage = "site/home.html"
+stylesheet = "site-theme.css"
+
+[site.mounts]
+project = "pages/chrono/public"
+styles = "pages/chrono/styles"</code></pre>
+          <p>The homepage becomes <code>index.html</code> at the Pages root. Use <code>site-theme.css</code> for its stylesheet and <code>library/</code> for its catalogue link. The mounted guide at <code>project/guide/</code> reaches the stylesheet with <code>../../site-theme.css</code>.</p>
+          <p>Set the catalogue's title and description in <code>[site.title]</code> and <code>[site.tagline]</code>.</p>
+        </section>
+        <section id="theme">
+          <h2>Choose a theme</h2>
+          <p>Add the following line to <code>static/site-theme.css</code>. Replace <code>chronoai</code> with <code>nyx</code> or <code>cma</code> to change the palette and typography.</p>
+          <pre tabindex="0"><code>@import url("styles/chronoai.css");</code></pre>
+          <p>The import is relative to the stylesheet at the published site root. tbook also loads the stylesheet on the generated catalogue and book landing pages.</p>
+        </section>
+        <section id="sdk">
+          <h2>Mount SDK docs</h2>
+          <p>For a site such as Nyx Assistant SDK, run the SDK's <code>npm run build:site</code> before the tbook build. With the generated <code>site/dist/</code> at the repository root, add this entry to <code>[site.mounts]</code>.</p>
+          <pre tabindex="0"><code>sdk = "site/dist"</code></pre>
+          <p>Link to <code>sdk/</code> from your homepage. Build the SDK site with relative asset URLs so its scripts and styles load under the Pages project path.</p>
+        </section>
+        <section id="preview">
+          <h2>Build and preview</h2>
+          <pre tabindex="0"><code>./tbook build site
+./tbook serve</code></pre>
+          <p>Open the homepage, the mounted guide and the <a href="../../library/">catalogue</a>. For deployment, select GitHub Actions as the Pages source in the repository settings.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap site-footer">
+    <a href="../../">← Chrono Pages home</a>
+    <a href="https://github.com/AElfProject/chrono-pages-template">View on GitHub <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>
