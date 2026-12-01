@@ -1,6 +1,6 @@
 [template]
 name = "chrono-pages"
-repo = "AElfProject/chrono-pages-template"
+repo = "ChronoAIProject/chrono-pages-template"
 version = "1.0.0"
 tag_prefix = "chrono-pages-v"
 

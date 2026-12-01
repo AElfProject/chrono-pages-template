@@ -3,7 +3,7 @@
 通过 GitHub 的 **Use this template** 创建仓库时，站点配置、示例书和 Chrono Pages 层已经就位。已有书库可在其 tbook 支持自定义首页、样式表及目录挂载后安装此层。
 
 ```sh
-./tbook template install chrono-pages --source https://github.com/AElfProject/chrono-pages-template.git
+./tbook template install chrono-pages --source https://github.com/ChronoAIProject/chrono-pages-template.git
 ```
 
 通过 `template install` 安装时，层提供 `pages/chrono/`、`docs/layer-chrono-pages/` 和层元数据。每个项目在自己的 `site.toml` 选择要发布的页面，并通过 `static/site-theme.css` 选择样式。维护者可用 `./tbook template status --layer chrono-pages` 查看版本，用 `./tbook template update --layer chrono-pages` 升级这一层。层发行标签的格式为 `chrono-pages-v<版本>`。
