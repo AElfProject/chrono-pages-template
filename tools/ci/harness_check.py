@@ -13,7 +13,7 @@ from tbook.template import TemplateConfig
 
 ROOT = TOOLS.parent
 REGISTRY = ".chrono-harness/FILEMAP.json"
-OPERATIONS = {"test:tbook", "test:template-manifest", "test:harness-projections"}
+OPERATIONS = {"test:tbook", "test:template-manifest", "test:harness-projections", "test:setup-proof"}
 
 
 def registry(tree, *, required):
@@ -87,20 +87,21 @@ def main():
     else:
         old, current, changed = testing.working_changes(ROOT, args.base)
     template = TemplateConfig.load(ROOT)
-    source_host = json.loads((ROOT / ".chrono-harness/pr.json").read_text())["repository"] == template.repo
+    repo = json.loads((ROOT / ".chrono-harness/pr.json").read_text())["repository"]
+    source_host = repo == template.repo
     result = selection(old, current, changed, source_host=source_host)
     selected = result["selected_tests"]
     print(json.dumps({"base": old.sha, "candidate": getattr(current, "sha", "working-tree"),
                       "changed": changed, **result}, ensure_ascii=False), flush=True)
     if args.list:
         if "test:tbook" in selected:
-            print(json.dumps(plan.impact(current, old, changed), ensure_ascii=False, indent=2))
+            print(json.dumps(plan.impact(current, old, changed, template=source_host, repo=repo), ensure_ascii=False, indent=2))
         return
     # CI validates the committed publication manifest in the existing matrix.
     # Setup may refresh this checkout's guide and Copier answers afterwards.
     if source_host and not args.ci and "test:template-manifest" in selected:
         subprocess.run(["./tbook", "template", "manifest", "--check"], check=True)
-    if source_host and "test:harness-projections" in selected:
+    if source_host and {"test:setup-proof", "test:harness-projections"}.intersection(selected):
         subprocess.run(["sh", ".chrono-harness/verification/check.sh"], check=True)
     if "test:tbook" in selected and not args.ci:
         subprocess.run(["./tbook", "test", "--base", old.sha], check=True)
