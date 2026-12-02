@@ -1,4 +1,4 @@
-"""Apply the project theme to published books after tbook assembles the site."""
+"""Publish the localized project pages and apply the project theme to books."""
 
 import json
 import os
@@ -8,6 +8,8 @@ import re
 import subprocess
 import tomllib
 from urllib.parse import quote
+
+from project_pages import publish
 
 
 # mdBook 0.5 emits this head section for chapters, print, 404 and the no-JS TOC.
@@ -73,9 +75,11 @@ def restyle_landing_pages(out: Path, manifest: dict) -> None:
 
 if __name__ == "__main__":
     with Path("site.toml").open("rb") as config:
-        stylesheet = tomllib.load(config)["site"].get("stylesheet", "")
+        options = tomllib.load(config)["site"]
+    stylesheet = options.get("stylesheet", "")
     out = Path(os.environ["TBOOK_SITE_OUT"])
     manifest = json.loads((out / "manifest.json").read_bytes())
+    publish(out, options, manifest["site"]["languages"])
     apply_theme(out, stylesheet, manifest)
     if stylesheet and manifest["books"]:
         restyle_landing_pages(out, manifest)

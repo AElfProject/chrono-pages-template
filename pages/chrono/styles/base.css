@@ -68,6 +68,24 @@
   outline-offset: 3px;
 }
 
+/* Keep the language choices together when the project navigation wraps. */
+.project-languages {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+}
+.project-languages:empty { display: none; }
+.masthead .project-languages a {
+  padding: .15rem .55rem;
+  border: 1px solid var(--line);
+  text-decoration: none;
+}
+.masthead .project-languages a[aria-current="page"] {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+
 /* Catalogue controls use the source fill and foreground together. */
 .skip,
 .langs a[aria-current="page"],
