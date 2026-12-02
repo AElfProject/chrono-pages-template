@@ -1,10 +1,10 @@
 {
   "schema": "trureturing-books.template-manifest.v1",
   "template": "chrono-pages",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "files": {
     "docs/layer-chrono-pages/README.md": {
-      "sha256": "89815466228da6d3921318495cc531317efdf35bc57e5a523a6a8c3cef2d423e",
+      "sha256": "dfeb16c84e1923210524aa4b6df9e02c7619572bba9282ee4eea74eafe93e0bb",
       "mode": "100644"
     },
     "docs/layer-chrono-pages/themes.md": {
@@ -12,19 +12,31 @@
       "mode": "100644"
     },
     "pages/chrono/home.html": {
-      "sha256": "465da73c38e2b2ba8dc51b6fbfffc5ab6a69e52e4046847777e9599003adee3b",
+      "sha256": "a429b0b570f33ac5b445cd583b09a88ab25fac7db00af945e5bc7c1dbb1cfdce",
       "mode": "100644"
     },
     "pages/chrono/jacket.css": {
       "sha256": "c30888f2d5d39f25e410583017317172c2327f494a624e7a0b3d2efab7ff5303",
       "mode": "100644"
     },
+    "pages/chrono/locales/zh/guide.html": {
+      "sha256": "79e1e035456795b4995bd0c003193fe2fe7e00ed337658ec67ed97ff01444a43",
+      "mode": "100644"
+    },
+    "pages/chrono/locales/zh/home.html": {
+      "sha256": "381f3874ac9bcb37b86f7670f7cbaaecb3295d721d8ea9e286725485af675f47",
+      "mode": "100644"
+    },
+    "pages/chrono/project_pages.py": {
+      "sha256": "51a14290ce71aae2e6536c66be6fd228f5a8e190d0c844d178a5dc9922eb6e69",
+      "mode": "100644"
+    },
     "pages/chrono/public/guide/index.html": {
-      "sha256": "e4905b4b7a53a80aae45f2e018aff4ff9f2702e9bb0df8554a615fc04644ceb9",
+      "sha256": "c64c93c661f94ffa95bf23fa12cde871db3290925c386958a25fb6930758edb2",
       "mode": "100644"
     },
     "pages/chrono/reader_theme.py": {
-      "sha256": "822f051ea0318dbd2453e3e9ca1da2e0e9fb3199681be2a654ef2e062d7c6afd",
+      "sha256": "f5ab852e9ee38ed93267edbf1ea98cf0047e53ab44365c6584ac099f7c5204c3",
       "mode": "100644"
     },
     "pages/chrono/render_covers.mjs": {
@@ -32,7 +44,7 @@
       "mode": "100644"
     },
     "pages/chrono/styles/base.css": {
-      "sha256": "1d0231e2cfe3399dc32e7bd811800a67d37294da9408f09874e6eeeca1f9fcbc",
+      "sha256": "cae15279957fe6c282a53bd956bbf2b64c62af2e4f36d0f678d9f35a245b0c63",
       "mode": "100644"
     },
     "pages/chrono/styles/chronoai.css": {
@@ -73,6 +85,14 @@
     },
     "pages/chrono/styles/fonts/mona-sans-latin-wght-normal.woff2": {
       "sha256": "a59061e38c5e7e6a00aaa6b6645a220c7d9c530991167f058cc0f8575f5d5844",
+      "mode": "100644"
+    },
+    "pages/chrono/styles/guide.css": {
+      "sha256": "b5f6ba972f9f573447ee7bf54236e49b87c8c165ad1d1fc92a4bb1dfc63ae2f4",
+      "mode": "100644"
+    },
+    "pages/chrono/styles/home.css": {
+      "sha256": "a260ed42fed6f77f156841f5b9469962655c0793dd004959d4c010ef916f9866",
       "mode": "100644"
     },
     "pages/chrono/styles/library.css": {

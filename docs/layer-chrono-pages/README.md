@@ -10,10 +10,11 @@
 
 ## 设置首页和挂载目录
 
-把下列字段合并到 `site.toml` 的现有表中。示例首页使用 `pages/chrono/home.html`。要定制首页，可以把它复制到项目自己的 `site/home.html`，再将 `homepage` 指向该文件。
+把下列字段合并到 `site.toml` 的现有表中。示例首页使用 `pages/chrono/home.html`。要使用自己的独立页面，将 `homepage` 指向该 HTML 文件。
 
 ```toml
 [site]
+languages = ["zh", "en"]
 homepage = "pages/chrono/home.html"
 stylesheet = "site-theme.css"
 post_build = ["python3", "pages/chrono/reader_theme.py"]
@@ -27,11 +28,15 @@ styles = "pages/chrono/styles"
 
 | 发布路径 | 来源 |
 | --- | --- |
-| `./` | `[site].homepage` 指定的 HTML，发布为 `index.html` |
-| `project/guide/` | `pages/chrono/public/guide/index.html` |
+| `./`、`project/guide/`、`library/` | 项目首页、设置指南和书目的通用入口 |
+| `zh/project/`、`en/project/` | 中文、英文项目首页 |
+| `zh/project/guide/`、`en/project/guide/` | 同语言的设置指南 |
+| `zh/`、`en/` | tbook 生成的中文、英文书目 |
+| `en/<slug>/`、`<slug>/en/` | 英文书籍介绍和英文正文；中文版使用 `zh` |
 | `styles/` | `pages/chrono/styles/` |
 | `site-theme.css` | 项目自己的 `static/site-theme.css` |
-| `library/` | tbook 生成的图书目录 |
+
+项目首页和指南由 `post_build` 生成。它们复用 tbook 的语言选择：打开带语言前缀的地址就显示该语言；从通用入口进入时，依次采用有效的 `?lang=`、上次选择、浏览器语言和 `languages` 中的首项。切换语言会保留当前页、锚点和其他查询参数。关闭 JavaScript 后也可以点击语言链接。
 
 创建 `static/site-theme.css`，写入下列内容。将 `chronoai` 换成 `nyx` 或 `cma` 即可选用其他配色和字体。
 
