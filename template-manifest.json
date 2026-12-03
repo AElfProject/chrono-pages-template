@@ -1,14 +1,14 @@
 {
   "schema": "trureturing-books.template-manifest.v1",
   "template": "trureturing-books-template",
-  "version": "1.35.0",
+  "version": "1.35.1",
   "files": {
     ".chrono-harness/.gitignore": {
       "sha256": "dd4c1cc5a0ee9c56d696e84976634b38a9a50383af3dfad575d544bc5071ff24",
       "mode": "100644"
     },
     ".chrono-harness/FILEMAP.json": {
-      "sha256": "4987a3523d9459576054e6b5397d84fb020423b1eb5dfd95aa4b83829e7271f4",
+      "sha256": "43e597ca359f367f17a61d4fc9c53906dbce76a0d7e7f95076ae3dbc9986b17b",
       "mode": "100644"
     },
     ".chrono-harness/USAGE.md": {
@@ -180,7 +180,7 @@
       "mode": "100644"
     },
     ".chrono-harness/verification/filemap_inventory.rs": {
-      "sha256": "5e3fe0164e7b91ce85749c3e5211be4cbd6137c903aef1119f2f91e7df98ae18",
+      "sha256": "35412018b6f1a20af253169e81db52fdc4b8da3bee32680da56ca3d803f16b30",
       "mode": "100644"
     },
     ".chrono-harness/verification/markup.rs": {
@@ -272,7 +272,7 @@
       "mode": "100644"
     },
     ".github/actions/setup/action.yml": {
-      "sha256": "9a6ddeaee5ef8d40e60b3d715ca49b8f5d0b13fa9f638bcec799c57e77abd171",
+      "sha256": "92f0cb6db850359f883aa6cb270af32f3c123549dc82a6b51fc4a68acae9b446",
       "mode": "100644"
     },
     ".github/dependabot.yml": {
@@ -292,7 +292,7 @@
       "mode": "100644"
     },
     ".github/workflows/ci.yml": {
-      "sha256": "0832f65b503863e39d7cd1061da720bcc22d048c56f90fef51d55017fc351463",
+      "sha256": "72a6eaa531081b18b77b9fa996f51d0213ffafd7032e473667f3d584c3741cd1",
       "mode": "100644"
     },
     ".github/workflows/dependabot-auto-merge.yml": {
@@ -368,7 +368,7 @@
       "mode": "100644"
     },
     "docs/CHANGELOG.md": {
-      "sha256": "4e1cd99727cea62b2288ac33448fd94138fedcbfc3613756f941a9cd94a31af8",
+      "sha256": "70d400259b8b6a5f2127f9345923efa2d2d5e8fc3b96acf21ab506a632f4b6ad",
       "mode": "100644"
     },
     "docs/CONTAINERS.md": {
@@ -1464,7 +1464,7 @@
       "mode": "100644"
     },
     "tools/tests/test_verification.py": {
-      "sha256": "3f9fc094eb2c4b86214b4f92952903999a075e2205559253223a8c6f68b3c576",
+      "sha256": "eb27c535ae2082c5f299ddf8f48c8d420a9c6c075060222a697fa772407f5bfd",
       "mode": "100644"
     },
     "tools/tests/test_viz.py": {
