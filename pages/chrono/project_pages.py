@@ -9,6 +9,7 @@ from urllib.parse import quote
 
 LAYER = Path(__file__).resolve().parent
 EDITIONS = {"zh": ("zh-CN", "中文"), "en": ("en", "English")}
+LANGUAGE_LABELS = {"zh": "界面语言", "en": "Language"}
 
 
 def relative(target: str, page: str) -> str:
@@ -40,14 +41,23 @@ def render(source: Path, page: str, lang: str, explicit: bool, paths: dict, targ
     head = " ".join(f'{key}="{escape(value)}"' for key, value in attrs.items())
     html = html.replace("<html ", f"<html {head} ", 1)
     html = html.replace("</head>", f'  <script src="{relative("assets/site.js", page)}"></script>\n</head>', 1)
+    if len(paths) < 2:
+        return html.replace("<!-- language menu -->", "")
+
     links = []
-    if len(paths) > 1:
-        for code, dest in choices.items():
-            tag, name = EDITIONS[code]
-            current = ' aria-current="page"' if code == lang else ""
-            links.append(f'<a lang="{tag}" hreflang="{tag}" href="{escape(dest)}" '
-                         f'data-lang-set="{code}"{current}>{name}</a>')
-    return html.replace("<!-- language links -->", "\n        ".join(links))
+    for code, dest in choices.items():
+        tag, name = EDITIONS[code]
+        current = ' aria-current="page"' if code == lang else ""
+        links.append(f'<li><a lang="{tag}" hreflang="{tag}" href="{escape(dest)}" '
+                     f'data-lang-set="{code}"{current}>{name}</a></li>')
+    _, name = EDITIONS[lang]
+    menu = (
+        '<details class="project-languages">\n'
+        f'          <summary aria-label="{LANGUAGE_LABELS[lang]} ({name})">{name}</summary>\n'
+        f'          <ul>{"".join(links)}</ul>\n'
+        '        </details>'
+    )
+    return html.replace("<!-- language menu -->", menu)
 
 
 def publish(out: Path, options: dict, languages: list[str]) -> None:
