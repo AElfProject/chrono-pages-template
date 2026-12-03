@@ -106,6 +106,14 @@
     "pages/chrono/styles/reader.css": {
       "sha256": "bcdec3bf29964c79839d855a32b893d9b2a65cdcdee2a53f0d71cf3a12a078c3",
       "mode": "100644"
+    },
+    "pages/chrono/verification/language_menu.rs": {
+      "sha256": "061cde083c7a1a0f13ea62f770e3edbb1c736f3c163ae66627524835bd37dd10",
+      "mode": "100644"
+    },
+    "pages/chrono/verification/test_language_menu.py": {
+      "sha256": "952a6521585d538f3b5111fb2e363e6076d52fa68e1016577931f57c111b215b",
+      "mode": "100644"
     }
   }
 }
