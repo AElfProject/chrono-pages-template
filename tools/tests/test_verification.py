@@ -324,10 +324,10 @@ class LedgerAncestryTests(unittest.TestCase):
     def test_github_overrides_a_stale_checkout_and_a_checkout_no_stands_alone(self):
         h = self.h
         git(h.dir, "update-ref", "refs/remotes/origin/dev", h.a)  # stale: dev has moved to B since the last fetch
-        gh = self.github({**branch_answers("dev", h.b), compare_path(h.b, h.b): {"status": "identical"}})
+        gh = self.github(branch_answers("dev", h.b))
         led = lean.Ledger(TRU, checkout=h.dir)
         self.assertTrue(led.branch_contains(h.b, "dev").on_branch)
-        self.assertEqual(len(gh.requests), 2, "the head of dev, then compare")
+        self.assertEqual([r.full_url for r in gh.requests], [api(branch_path("dev"))])
         no = led.branch_contains(h.c, "dev")  # GitHub does not know C (404): the checkout's answer stands
         self.assertIs(no.on_branch, False)
         self.assertIn("not an ancestor of origin/dev", no.detail)
@@ -1289,7 +1289,8 @@ class ExportRegressionWorkflowTests(unittest.TestCase):
         self.assertEqual(browser['with']['browsers'], 'true')
         self.assertEqual(browser['with']['mdbook'], 'true')
         required, = [s for s in browser_steps if 'run.py browser ' in s.get('run', '')]
-        self.assertIn('--items-file "$RUNNER_TEMP/browser.json"', required['run'])
+        self.assertEqual(required['env']['BROWSER_SHARD'], '${{ matrix.shard }}')
+        self.assertIn('--shard "$BROWSER_SHARD"', required['run'])
         self.assertNotIn('continue-on-error', required)
         text = workflow.read_text()
         section = text.split('\n  browser:\n', 1)[1].split('\n  stills:\n', 1)[0]
@@ -1472,6 +1473,14 @@ class BuildCacheWorkflowTests(unittest.TestCase):
             self.assertFalse(gha_if(prune["if"], event=event, ref=ref,
                                     context={"inputs.mode": "save", "inputs.prune": "false"}))
 
+    def test_image_build_prepares_stills_for_the_example_tests(self):
+        image = workflow_jobs(GITHUB_DIR / "workflows/toolchain-image.yml")["image"]
+        check = next(step for step in image if step["name"] == "Check and build the example books in the container")
+        commands = [line.strip() for line in check["run"].splitlines()]
+        build = commands.index("./tbook build all")
+        self.assertLess(build, commands.index("PYTHONPATH=tools python -m unittest discover -s tools/tests"))
+        self.assertLess(build, commands.index("node tools/node/viz-test.mjs --full"))
+
     def test_pdf_and_epub_jobs_see_the_same_system_fonts(self):
         """PDF and EPUB keys include the font families Typst finds on the system, so every job that builds them
         installs one font set: fonts 'true', which also covers the fonts Playwright's --with-deps adds in the
@@ -1482,10 +1491,18 @@ class BuildCacheWorkflowTests(unittest.TestCase):
                        for s in steps):
                 continue
             setup = next(s for s in steps if s.get("uses") == "./.github/actions/setup")
-            self.assertEqual(setup["with"].get("fonts"), "true", f"{wf}, job {job}")
+            fonts = setup["with"].get("fonts")
+            if (wf, job) == ("ci.yml", "build"):
+                for target, expected in (("html", False), ("pdf", True), ("epub", True)):
+                    self.assertEqual(gha_if(fonts, event="pull_request", ref="refs/pull/1/merge",
+                                            context={"matrix.target": target}), expected, target)
+            else:
+                self.assertEqual(fonts, "true", f"{wf}, job {job}")
             checked.append((wf, job))
         self.assertEqual(sorted(checked), [("ci.yml", "build"), ("pages.yml", "build"), ("release.yml", "build"),
                                            ("template-release.yml", "site")])
+
+    def test_system_font_packages_cover_playwright_fonts(self):
         text = (GITHUB_DIR / "actions" / "setup" / "action.yml").read_text(encoding="utf-8")
         block = re.search(r'if \[ "\$FONTS" = "true" \]; then\n(.*?)\n\s*fi\n', text, re.S).group(1)
         listed = set(re.findall(r"\b(x?fonts-[\w.-]+)", block))
@@ -1499,6 +1516,77 @@ class BuildCacheWorkflowTests(unittest.TestCase):
         playwright = set(r.stdout.split())
         self.assertTrue(playwright)
         self.assertLessEqual(playwright, listed, "fonts 'true' installs every font Playwright's --with-deps adds")
+
+    def test_chromium_install_is_bounded_and_cleans_up_on_linux(self):
+        install = next(step["run"] for step in action_steps("setup")
+                       if step.get("name") == "Install Chromium for Playwright")
+        # Keep every write inside the test directory, even if the step requests /etc.
+        stand_ins = r"""
+sudo() {
+    case "$1" in
+        mktemp) mktemp ./apt-XXXXXXXX ;;
+        tee) [[ "$2" == ./apt-* ]] && tee "$2" ;;
+        rm) [[ "$4" == ./apt-* ]] && rm -- "$4" ;;
+        *) return 1 ;;
+    esac
+}
+timeout() {
+    [[ "$1" == "--kill-after=15s" && "$2" == "8m" ]]
+    touch used-timeout
+    shift 2
+    "$@"
+}
+npx() {
+    [[ "$*" == "playwright install --with-deps chromium" ]]
+    touch ran-playwright
+    if [[ "$RUNNER_OS" == Linux ]]; then
+        grep -Fxq 'Acquire::Retries "2";' apt-*
+        grep -Fxq 'Acquire::http::Timeout "30";' apt-*
+        grep -Fxq 'Acquire::https::Timeout "30";' apt-*
+    fi
+    return "$INSTALL_RESULT"
+}
+"""
+        for runner_os, code in (("Linux", 0), ("Linux", 1), ("Linux", 124), ("macOS", 0), ("macOS", 1)):
+            with self.subTest(runner_os=runner_os, code=code), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                result = run_bash(stand_ins + install, root, {"RUNNER_OS": runner_os, "INSTALL_RESULT": str(code)})
+                self.assertEqual(result.returncode, code, result.stderr)
+                self.assertTrue((root / "ran-playwright").exists())
+                self.assertEqual((root / "used-timeout").exists(), runner_os == "Linux")
+                self.assertEqual(list(root.glob("apt-*")), [])
+
+    def test_system_package_installation_has_apt_deadlines(self):
+        install = next(step["run"] for step in action_steps("setup")
+                       if step.get("name") == "Install system fonts and ffmpeg")
+        stand_ins = r"""
+sudo() {
+    [[ "$1 $2 $3 $4" == "timeout --kill-after=15s 8m apt-get" ]]
+    shift 4
+    [[ "$1 $2 $3 $4 $5 $6" == "-o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30" ]]
+    shift 6
+    printf '%s\n' "$*" >> apt-calls
+    if [[ "$1" == "$FAIL_PHASE" ]]; then
+        return 124
+    fi
+}
+fc-cache() {
+    [[ "$*" == "-f" ]] && touch refreshed-fonts
+}
+"""
+        for phase in ("", "update", "install"):
+            with self.subTest(failing_phase=phase), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                result = run_bash(stand_ins + install, root, {"FONTS": "true", "FILMS": "true", "FAIL_PHASE": phase})
+                self.assertEqual(result.returncode, 124 if phase else 0, result.stderr)
+                calls = (root / "apt-calls").read_text().splitlines()
+                self.assertEqual(calls[0], "update -qq")
+                self.assertEqual(len(calls), 1 if phase == "update" else 2)
+                if phase != "update":
+                    self.assertTrue(calls[1].startswith("install -y -qq --no-install-recommends "))
+                    self.assertIn("fonts-noto-cjk", calls[1].split())
+                    self.assertIn("ffmpeg", calls[1].split())
+                self.assertEqual((root / "refreshed-fonts").exists(), not phase)
 
     def test_films_render_once_per_change(self):
         """ci.yml leaves the films to pages.yml on the default branch and to the release workflows on tags,
